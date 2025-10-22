@@ -1,21 +1,16 @@
 import "./App.css";
-import { LangProvider } from "./componnets/LangContext";
-import Snowfall from "./componnets/Snowfall";
-import CursorFollower from "./componnets/CursorFollower";
 
+import { LanguageProvider } from "./componnets/LanguageContext";
 import Header from "./componnets/Header";
-import SectionSlider from "./componnets/SectionSlider";
-import AboutSection from "./componnets/AboutSection";
+import Body from "./componnets/Body";
+
 function App() {
   return (
     <>
-      <LangProvider>
-        <Snowfall />
-        <CursorFollower />
-
+      <LanguageProvider>
         <Header />
-        <SectionSlider />
-      </LangProvider>
+        <Body />
+      </LanguageProvider>
     </>
   );
 }

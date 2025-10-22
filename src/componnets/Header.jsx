@@ -1,56 +1,113 @@
 import { useState } from "react";
-import { Menu, X, Globe } from "lucide-react";
-import { useLang } from "./LangContext";
+import { useLanguage } from "./LanguageContext";
 
 export default function Header() {
-  const [isOpen, setIsOpen] = useState(false);
-  const { lang, toggleLang } = useLang();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { language, toggleLanguage } = useLanguage();
+
+  const links = {
+    en: [
+      { name: "Home", href: "#" },
+      { name: "Programs", href: "#programs" },
+      { name: "Trainers", href: "#trainers" },
+      { name: "Contact", href: "#contact" },
+    ],
+    ar: [
+      { name: "الرئيسية", href: "#" },
+      { name: "البرامج", href: "#programs" },
+      { name: "المدربون", href: "#trainers" },
+      { name: "اتصل بنا", href: "#contact" },
+    ],
+  };
+
+  const isArabic = language === "ar";
 
   return (
-    <header className="fixed top-0 left-0 w-full bg-gray-900 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+    <header
+      dir={isArabic ? "rtl" : "ltr"}
+      className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-md shadow-md"
+    >
+      <div className="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
         {/* Logo */}
-        <a href="#home" className="text-2xl font-bold text-white">
-          _Issac15x
-        </a>
+        <div className="text-2xl font-extrabold text-red-500 tracking-wide">
+          ASBB
+        </div>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex space-x-4 items-center">
-          {/* Language Switch */}
-          <button
-            onClick={toggleLang}
-            className="flex items-center gap-2 border border-gray-300 rounded-full px-3 py-1 text-sm font-semibold text-white  cursor-pointer transition"
-          >
-            <Globe size={18} />
-            {lang}
-          </button>
+        {/* Desktop Menu */}
+        <nav className="hidden md:flex items-center gap-x-8 text-white font-medium">
+          {links[language].map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="hover:text-red-500 transition-colors duration-200 whitespace-nowrap"
+            >
+              {link.name}
+            </a>
+          ))}
         </nav>
 
-        {/* Mobile Menu Button */}
-        <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden text-white hover:text-indigo-600 focus:outline-none"
-        >
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="flex items-center gap-x-4">
+          {/* Language Toggle */}
+          <button
+            onClick={toggleLanguage}
+            className="text-white border border-red-600 px-3 py-1 rounded-lg hover:bg-red-600 transition whitespace-nowrap"
+          >
+            {isArabic ? "English" : "العربية"}
+          </button>
+
+          {/* Join Button */}
+          <button className="hidden md:block bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-xl font-semibold transition whitespace-nowrap">
+            {isArabic ? "انضم الآن" : "Join Now"}
+          </button>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="md:hidden text-white focus:outline-none"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="w-7 h-7"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              {menuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Nav */}
-      {isOpen && (
-        <div className="md:hidden bg-white shadow-md border-t border-gray-100 transition-colors">
-          <nav className="flex flex-col items-center py-3 space-y-3">
-            {/* Language Switch (mobile) */}
-            <button
-              onClick={() => {
-                toggleLang();
-                setIsOpen(false);
-              }}
-              className="flex items-center gap-2 border border-gray-300 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 hover:bg-indigo-50 transition"
+      {/* Mobile Menu */}
+      {menuOpen && (
+        <div className="md:hidden bg-black/90 text-white px-6 py-4 space-y-4 text-center">
+          {links[language].map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="block text-lg hover:text-red-500 transition-colors whitespace-nowrap"
+              onClick={() => setMenuOpen(false)}
             >
-              <Globe size={18} />
-              {lang}
-            </button>
-          </nav>
+              {link.name}
+            </a>
+          ))}
+          <button className="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-xl font-semibold transition whitespace-nowrap">
+            {isArabic ? "انضم الآن" : "Join Now"}
+          </button>
         </div>
       )}
     </header>
